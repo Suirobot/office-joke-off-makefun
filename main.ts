@@ -11,11 +11,11 @@ const OUT = "/output/entry.txt";
 
 // The line, beat by beat: first the familiar HR slogan about
 // bringing your whole self to work, then the deadpan turn — the
-// whole self turns out to have one question HR would rather it
-// had left at home.
+// whole self gets written up the first time it asks the one
+// question HR would rather it had left at home.
 const PARTS = [
   "HR told us to bring our whole selves to work,",
-  "then filed a complaint when my whole self",
+  "then wrote mine up the first time my whole self",
   "asked about the salary bands.",
 ];
 const LINE = PARTS.join(" ");
@@ -33,6 +33,12 @@ if (Buffer.byteLength(LINE, "utf8") > CAP) {
 }
 if (LINE.trim().length === 0) {
   throw new Error("entry is only white space");
+}
+// The brief demands exactly one sentence: a single terminal full
+// stop, and no other sentence-ending punctuation hiding inside.
+const TERMINATORS = LINE.match(/[.!?]/g) ?? [];
+if (!LINE.endsWith(".") || TERMINATORS.length !== 1) {
+  throw new Error(`entry must be exactly one sentence; found ${TERMINATORS.length} terminators`);
 }
 
 function main(): void {
